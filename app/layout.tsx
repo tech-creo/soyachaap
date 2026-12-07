@@ -16,8 +16,8 @@ export const metadata: Metadata = {
   description:
     "High-protein, pure veg soya chaap straight off the tandoor. Order direct from The Soya Chaap Co., Arekere, Bannerghatta Road, Bengaluru.",
   openGraph: {
-    title: "The Soya Chaap Co. — Order Online",
-    description: "Hungry? Protein-packed soya chaap off the tandoor. Pure veg. Order direct.",
+    title: "The Soya Chaap Co. | Order Online",
+    description: "Hungry? Protein-packed soya chaap off the tandoor. 100% pure veg. Rated 4.3 on Google & Zomato.",
     images: ["/images/skewer-fire.webp"],
   },
 };

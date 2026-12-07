@@ -83,7 +83,7 @@ export default function SlideToOrder() {
       {/* inner bevel: soft top light + bottom shade */}
       <div className="pointer-events-none absolute inset-0 rounded-full shadow-[inset_0_1px_0_rgba(255,255,255,.22),inset_0_-10px_20px_-12px_rgba(0,0,0,.35)]" />
 
-      {/* progress fill — exactly thumb-sized at rest, full track at the end */}
+      {/* progress fill: exactly thumb-sized at rest, full track at the end */}
       <div
         className="pointer-events-none absolute rounded-full bg-gradient-to-r from-white/0 via-white/10 to-white/20"
         style={{ top: PAD, bottom: PAD, left: PAD, width: x + size.thumb, opacity: Math.min(1, p * 4), transition: motion }}
@@ -94,7 +94,7 @@ export default function SlideToOrder() {
         className="pointer-events-none absolute inset-y-0 flex items-center justify-center"
         style={{ left: PAD + size.thumb, right: PAD, opacity: done ? 0 : Math.max(0, 1 - p * 1.6), transition: dragging ? "none" : "opacity .3s" }}
       >
-        <span className="slide-shimmer font-display text-[clamp(1.15rem,2.8dvh,1.45rem)] uppercase tracking-[0.1em]">Slide to order</span>
+        <span className="slide-shimmer font-display text-[clamp(1rem,4.6vw,1.3rem)] uppercase tracking-[0.08em]">Slide to order</span>
         <svg viewBox="0 0 24 24" className="ml-2 h-4 w-4 text-cream/60" fill="none" aria-hidden>
           <path d="m9 6 6 6-6 6" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
@@ -105,7 +105,7 @@ export default function SlideToOrder() {
         className="pointer-events-none absolute inset-y-0 flex items-center justify-center gap-2"
         style={{ left: PAD, right: PAD + size.thumb, opacity: done ? 1 : 0, transform: done ? "none" : "translateY(6px)", transition: `all .35s ${EASE} .12s` }}
       >
-        <span className="font-display text-[clamp(1.15rem,2.8dvh,1.45rem)] uppercase tracking-[0.1em] text-cream">Opening menu</span>
+        <span className="font-display text-[clamp(1rem,4.6vw,1.3rem)] uppercase tracking-[0.08em] text-cream">Opening menu</span>
         <span className="flex gap-1" aria-hidden>
           {[0, 1, 2].map((i) => (
             <span key={i} className="h-1.5 w-1.5 animate-bounce rounded-full bg-cream" style={{ animationDelay: `${i * 0.12}s` }} />

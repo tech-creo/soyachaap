@@ -1,11 +1,16 @@
-# The Soya Chaap Co. — Order-first landing page
+# The Soya Chaap Co. - Order-first landing page
 
-A single-screen homepage (no scrolling) for laptop and mobile, built to send every visitor to the ordering site.
+An order-first homepage for laptop and mobile. The first screen (hero) stays pinned while About, Gallery, Reviews and the footer slide up over it. Every part of the page pushes visitors to the ordering site.
 Next.js 16 · React 19 · Tailwind CSS v4 · TypeScript.
 
-## 1. Set the ordering link (do this first)
-Open `app/config.ts` and replace `ORDER_URL` with the real ordering link.
-Every clickable element on the page points there.
+## 1. Fill in app/config.ts (do this first)
+Everything the restaurant needs to check lives in this one file:
+- `ORDER_URL`: the real ordering link (every order button points here)
+- `WHATSAPP_NUMBER`: digits only with country code, e.g. 919876543210
+- `ORDER_BENEFITS`, `PROOF`: the lines around the order button
+- `CONTACT`: phone, address, Google Maps link, opening hours
+- `SOCIAL`: Instagram etc. (leave "" to hide one)
+- `REVIEWS`, `GOOGLE_RATING`: paste REAL reviews only
 
 ## 2. Run locally
 Needs Node.js 20.9 or newer (check with `node -v`).
@@ -41,9 +46,17 @@ git push -u origin main
 | File | What it does |
 |---|---|
 | `app/config.ts` | Ordering link, open-in-new-tab switch, location text |
-| `app/page.tsx` | Page layout and copy (mobile and laptop sections) |
+| `app/page.tsx` | Puts the page together (pinned hero, then sections) |
+| `app/components/Hero.tsx` | First screen, mobile and laptop versions |
+| `app/components/HeroStage.tsx` | Pins the hero and dims it as sections cover it |
+| `app/components/About.tsx` | Our story section |
+| `app/components/Gallery.tsx` | Photo grid (add photos to the SHOTS list) |
+| `app/components/Reviews.tsx` | Review cards + Google reviews button |
+| `app/components/Footer.tsx` | Final order prompt, location, hours, contact, socials |
+| `app/components/FloatingBar.tsx` | Order bar that appears after the hero (top on laptop, bottom on mobile) |
+| `app/components/ui.tsx` | Shared buttons, logo, veg mark, ticker |
 | `app/SlideToOrder.tsx` | Mobile "slide to order" control (drag or tap) |
-| `app/OrderCursor.tsx` | Laptop: spinning "Order now" badge as the cursor; click anywhere to order |
+| `app/OrderCursor.tsx` | Laptop: spinning "Order now" badge as the cursor; clicking empty space in the landing section orders |
 | `app/globals.css` | Brand colours (`--color-chaap-red: #ce3027`) and animations |
 | `app/layout.tsx` | Page title, Google/share description, fonts |
 | `app/icon.png` | Browser tab icon |

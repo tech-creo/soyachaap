@@ -47,16 +47,21 @@ export default function OrderCursor() {
         pos.x = e.clientX;
         pos.y = e.clientY;
       }
-      setVisible(true);
-      setOverLink(!!(e.target as HTMLElement).closest("a"));
+      // the "Order now" badge only shows over the landing section
+      const t = e.target as HTMLElement;
+      setVisible(!!t.closest("[data-click-order]"));
+      setOverLink(!!t.closest("a, button"));
     };
     const onLeave = () => setVisible(false);
     const onDown = () => setPressed(true);
     const onUp = () => setPressed(false);
 
-    // Click anywhere → order. Real links handle themselves.
+    // Click anywhere IN THE LANDING SECTION → order. Real links handle themselves.
     const onClick = (e: MouseEvent) => {
-      if ((e.target as HTMLElement).closest("a")) return;
+      const t = e.target as HTMLElement;
+      if (!t.closest("[data-click-order]")) return;
+      if (t.closest("a, button")) return;
+      if (window.getSelection()?.toString()) return; // they were selecting text
       if (OPEN_IN_NEW_TAB) window.open(ORDER_URL, "_blank", "noopener");
       else window.location.href = ORDER_URL;
     };
